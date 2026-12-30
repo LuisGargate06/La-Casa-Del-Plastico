@@ -1,0 +1,14 @@
+.cart-item.ci { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; animation:ci-entra .25s ease-out; }
+.ci-datos { flex:1; min-width:0; font-size:.85rem; }
+.ci-precio { color:var(--rojo-acento); font-weight:700; }
+.ci-ahorro { color:#15803d; font-size:.75rem; font-weight:600; }
+.ci-datos small { color:var(--texto-suave); font-size:.7rem; }
+.ci-barra { height:3px; margin:5px 0 2px; background:#e5e7eb; border-radius:3px; overflow:hidden; }
+.ci-barra i { display:block; height:100%; background:var(--rojo-acento); transition:width .35s ease; }
+.ci-cantidad { display:flex; align-items:center; border:1px solid #ccc; border-radius:999px; overflow:hidden; }
+.ci-cantidad button { width:28px; height:30px; border:0; background:none; cursor:pointer; font-size:1rem; }
+.ci-cantidad button:hover { background:#f3f4f6; }
+.ci-cantidad input { width:42px; border:0; text-align:center; font-weight:700; -moz-appearance:textfield; }
+.ci-cantidad input::-webkit-inner-spin-button { -webkit-appearance:none; }
+@keyframes ci-entra { from { opacity:0; transform:translateY(6px); } }
+@media (prefers-reduced-motion:reduce) { .cart-item.ci { animation:none; } }

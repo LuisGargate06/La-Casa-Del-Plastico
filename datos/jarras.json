@@ -1,6 +1,7 @@
 [
     {
         "id": "jarra-01",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Reyware Práctica 1.5L c/Tapa",
         "imagen": ["./img/jarra-01.jpg"],
         "textosPromo": [
@@ -13,6 +14,7 @@
     },
     {
         "id": "jarra-02",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Bonita 4L c/Tapa",
         "imagen": ["img/jarra-02.jpg"],
         "textosPromo":[
@@ -25,6 +27,7 @@
     },
     {
         "id": "jarra-03",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Cristalux 2.5L",
         "imagen": ["img/jarra-03.jpg"],
         "textosPromo":[
@@ -37,6 +40,7 @@
     },
     {
         "id": "jarra-04",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Bonita 2.5L",
         "imagen": ["img/jarra-04.jpg"],
         "textosPromo":[
@@ -49,6 +53,7 @@
     },
     {
         "id": "jarra-05",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Reyware 3.0L",
         "imagen": ["img/jarra-05.jpg"],
         "textosPromo":[
@@ -61,6 +66,7 @@
     },
     {
         "id": "jarra-06",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Reyware 1.0L",
         "imagen": ["img/jarra-06.jpg"],
         "textosPromo":[
@@ -73,6 +79,7 @@
     },
     {
         "id": "jarra-07",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Reyware 0.5L",
         "imagen": ["img/jarra-07.jpg"],
         "textosPromo":[
@@ -85,6 +92,7 @@
     },
     {
         "id": "jarra-08",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Cristalux 4.0L",
         "imagen": ["img/jarra-08.png"],
         "textosPromo":[
@@ -97,6 +105,7 @@
     },
     {
         "id": "jarra-09",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Jarra Reyware Gigante 4.0L",
         "imagen": ["img/jarra-09.png"],
         "textosPromo":[

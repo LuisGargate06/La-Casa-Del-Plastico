@@ -1,6 +1,7 @@
 [
     {
         "id": "mesa-01",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Mesa Redonda Caral",
         "subcategoria": "mesas",
         "imagen": ["img/mesa-01.jpg"],
@@ -14,6 +15,7 @@
     },
     {
         "id": "mesa-02",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Mesa Cuadrada Kina",
         "subcategoria": "mesas",
         "imagen": ["img/mesa-02.jpg"],
@@ -27,6 +29,7 @@
     },
     {
         "id": "mesa-03",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Mesa Roble C/ Ratán 150 X 80",
         "subcategoria": "mesas",
         "imagen": ["img/mesa-03.jpg"],
@@ -40,6 +43,7 @@
     },
     {
         "id": "mesa-04",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Mesa Roble C/ Ratán 80 X 80",
         "subcategoria": "mesas",
         "imagen": ["img/mesa-04.jpg"],

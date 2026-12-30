@@ -1,6 +1,7 @@
 [
   {
     "id": "silla-barcelona",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Comercial Barcelona",
     "subcategoria": "sillas",
     "imagen": ["img/silla-01.jpg"],
@@ -16,6 +17,7 @@
 },
   {
     "id": "silla-fiesta",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Fiesta",
     "subtitulo": "Sin Brazo",
     "subcategoria": "sillas",
@@ -32,6 +34,7 @@
   },
   {
     "id": "silla-tavarua",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Tavarúa Modelo Ratán",
     "subcategoria": "sillas",
     "imagen": ["img/silla-03.jpg"],
@@ -47,6 +50,7 @@
   },
   {
     "id": "silla-forte",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Forte Olimpia",
     "subcategoria": "sillas",
     "imagen": ["img/silla-05.jpg"],
@@ -56,12 +60,13 @@
     ],
     "opciones": [
       {"label": "Unidad", "precio": 40.00, "medidas": { "largo": "54.5", "ancho": "47.0", "alto": "88.9" }},
-      {"label": "Docena", "precio": 444.00, "medidas": { "largo": "54.5", "ancho": "47.0", "alto": "88.9" }},
+      {"label": "Docena", "precio": 440.00, "medidas": { "largo": "54.5", "ancho": "47.0", "alto": "88.9" }},
       {"label": "Paquete de 25", "precio": 900.00, "medidas": { "largo": "54.5", "ancho": "47.0", "alto": "88.9" }}
     ]
   },
   {
     "id": "silla-clasica",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Clásica París",
     "subcategoria": "sillas",
     "imagen": ["img/silla-06.jpg"],
@@ -77,6 +82,7 @@
   },
   {
     "id": "silla-tahuari",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Modelo Tahuari",
     "subcategoria": "sillas",
     "imagen": ["img/silla-07.jpg"],
@@ -92,6 +98,7 @@
   },
   {
     "id": "silla-elegant",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Top Elegant",
     "subcategoria": "sillas",
     "imagen": ["img/silla-08.jpg"],
@@ -102,11 +109,12 @@
     "opciones": [
       {"label": "Unidad", "precio": 32.00, "medidas": { "largo": "52.0", "ancho": "46.7", "alto": "89.0" }},
       {"label": "Docena", "precio": 360.00, "medidas": { "largo": "52.0", "ancho": "46.7", "alto": "89.0" }},
-      {"label": "Paquete de 24", "precio": 686.40, "medidas": { "largo": "52.0", "ancho": "46.7", "alto": "89.0" }}
+      {"label": "Paquete de 24", "precio": 686.00, "medidas": { "largo": "52.0", "ancho": "46.7", "alto": "89.0" }}
     ]
   },
   {
     "id": "silla-lombok",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Silla Lombok",
     "subcategoria": "sillas",
     "imagen": ["img/silla-09.jpg"],
@@ -122,6 +130,7 @@
   },
   {
     "id": "silla-aruba",
+    "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
     "nombre": "Sillon Aruba",
     "subcategoria": "sillas",
     "imagen": ["img/silla-10.jpg"],

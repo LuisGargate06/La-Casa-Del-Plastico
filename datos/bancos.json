@@ -1,6 +1,7 @@
 [
     {
         "id": "banco-01",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Banco Bambino",
         "imagen": [
             "img/banco-01.jpg"
@@ -15,6 +16,7 @@
     },
     {
         "id": "banco-02",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Banco Ratan Yofupsa",
         "imagen": [
             "img/banco-02.jpg"
@@ -31,6 +33,7 @@
     },
     {
       "id": "banco-05",
+      "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Banco Tavarua Ratan Grande",
         "imagen": [
             "img/banco-04.jpg"

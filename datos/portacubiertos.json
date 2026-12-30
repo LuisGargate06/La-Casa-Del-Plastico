@@ -1,6 +1,7 @@
 [
     {
         "id": "porta-02",
+        "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Utilitario Salsa",
         "imagen": [
             "img/porta-02.jpg"
@@ -15,6 +16,7 @@
     },
     {
          "id": "porta-03",
+         "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Portautil Gigante 3 pzas Margarito",
         "imagen": [
             "img/porta-03.jpg"
@@ -29,6 +31,7 @@
     },
     {
          "id": "porta-04",
+         "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Portautil Universal",
         "imagen": [
             "img/porta-04.jpg"
@@ -43,6 +46,7 @@
     },
     {
          "id": "porta-05",
+         "colores": [{ "nombre": "Blanco", "borde": "#F5F5F4", "cajon": "#F5F5F4" }, { "nombre": "Negro", "borde": "#1F1F1F", "cajon": "#1F1F1F" }, { "nombre": "Azul", "borde": "#1D4ED8", "cajon": "#1D4ED8" }, { "nombre": "Rojo", "borde": "#DC2626", "cajon": "#DC2626" }],
         "nombre": "Organizador De Cubiertos Fat Cover",
         "imagen": [
             "img/porta-05.jpeg"
