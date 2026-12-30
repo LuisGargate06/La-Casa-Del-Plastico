@@ -253,6 +253,7 @@
             .products-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="css/carrito.css">
 </head>
 <body>
 
@@ -392,7 +393,8 @@
         </div>
     </footer>
 
-<script>
+<script src="js/carrito.js"></script>
+    <script>
         let carrito = JSON.parse(sessionStorage.getItem('carrito_plastico')) || [];
 let productosGlobal = [];
 let paginaActual = 1;
@@ -645,204 +647,6 @@ function agregarAlCarrito(idProducto, nombreProducto) {
     if (typeof abrirCarrito === 'function') {
         abrirCarrito();
     }
-}
-
-function eliminarDelCarrito(index) {
-    carrito.splice(index, 1);
-    sessionStorage.setItem('carrito_plastico', JSON.stringify(carrito));
-    actualizarCarritoUI();
-}
-
-function calcularPrecioTotalItem(item) {
-    let cantidad = item.cantidad;
-    let precioBase = item.precioUnitario || item.precio || 0;
-
-    if (!item.opcionesDisponibles || item.opcionesDisponibles.length === 0) {
-        return precioBase * cantidad;
-    }
-
-    let opcionesFuente = item.opcionesDisponibles;
-    let opcionesMapeadas = [];
-
-    // 1. Extraemos y analizamos todas las opciones disponibles del JSON del producto
-    opcionesFuente.forEach(op => {
-        let label = (op.label || op.nombre || "").toLowerCase();
-        let numerosEnLabel = label.match(/\d+/g);
-        let minRequerido = 1;
-
-        if (numerosEnLabel && numerosEnLabel.length > 0) {
-            // Si el texto dice algo como "3 unidades" o "x3" o "Paquete de 30", extraemos ese número
-            minRequerido = parseInt(numerosEnLabel[numerosEnLabel.length - 1], 10);
-        } else if (label.includes('docena') || label.includes('x12')) {
-            minRequerido = 12;
-        }
-
-        // Evitamos confundir los pisos (ej: "6 pisos") con la cantidad mínima del paquete si la cantidad es menor a los pisos
-        opcionesMapeadas.push({
-            minRequerido: minRequerido,
-            precio: parseFloat(op.precio) || 0,
-            label: label
-        });
-    });
-
-    // Ordenamos las opciones de mayor a menor cantidad requerida para evaluar primero los paquetes grandes (ej: 30, 25, 12, 3)
-    opcionesMapeadas.sort((a, b) => b.minRequerido - a.minRequerido);
-
-    // 2. Buscamos la mejor combinación de paquetes y unidades sueltas
-    let precioTotal = 0;
-    let cantidadRestante = cantidad;
-
-    for (let op of opcionesMapeadas) {
-        if (op.minRequerido > 1 && cantidadRestante >= op.minRequerido) {
-            let paquetes = Math.floor(cantidadRestante / op.minRequerido);
-            precioTotal += paquetes * op.precio;
-            cantidadRestante %= op.minRequerido;
-        }
-    }
-
-    // Lo que no alcanzó a formar un paquete se cobra al precio base unitario
-    if (cantidadRestante > 0) {
-        // Buscamos si hay un precio unitario puro en las opciones, de lo contrario usamos el precio base
-        let opcionUnitaria = opcionesMapeadas.find(op => op.minRequerido === 1);
-        let precioPorUnidad = opcionUnitaria ? opcionUnitaria.precio : precioBase;
-        precioTotal += cantidadRestante * precioPorUnidad;
-    }
-
-    return precioTotal;
-}
-
-function actualizarCarritoUI() {
-    const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
-    const totalPrecio = carrito.reduce((sum, item) => sum + calcularPrecioTotalItem(item), 0);
-    
-    const elTotalHeader = document.getElementById('cart-total-header');
-    const elCountHeader = document.getElementById('cart-count-header');
-    const elModalTotal = document.getElementById('modal-total');
-
-    if (elTotalHeader) elTotalHeader.innerText = totalPrecio.toFixed(2);
-    if (elCountHeader) elCountHeader.innerText = totalItems;
-    if (elModalTotal) elModalTotal.innerText = totalPrecio.toFixed(2);
-
-    const lista = document.getElementById('lista-carrito');
-    if (!lista) return;
-
-    if (carrito.length === 0) {
-        lista.innerHTML = '<p style="color: var(--texto-suave); font-size: 0.9rem;">Tu carrito está vacío.</p>';
-        return;
-    }
-
-    lista.innerHTML = carrito.map((item, index) => `
-        <div class="cart-item">
-            <div style="flex: 1;">
-                <strong style="font-size: 0.85rem;">${item.nombre}</strong><br>
-                <span style="color: var(--rojo-acento); font-weight: 700; font-size: 0.8rem;">S/ ${calcularPrecioTotalItem(item).toFixed(2)}</span>
-            </div>
-            <div class="qty-controls">
-                <input type="number" min="1" value="${item.cantidad}" 
-                    onchange="actualizarCantidadInput(${index}, this.value)" 
-                    oninput="actualizarCantidadInput(${index}, this.value)"
-                    style="width: 55px; padding: 2px 4px; text-align: center; border-radius: 4px; border: 1px solid #ccc; font-weight: 700; font-size: 0.85rem;">
-            </div>
-            <button class="btn-remove" onclick="eliminarDelCarrito(${index})"><i class="fa-solid fa-trash"></i></button>
-        </div>
-    `).join('');
-}
-
-function actualizarCantidadInput(index, nuevoValor) {
-    let cantidad = parseInt(nuevoValor);
-    if (isNaN(cantidad) || cantidad <= 0) {
-        cantidad = 1;
-    }
-    carrito[index].cantidad = cantidad;
-    sessionStorage.setItem('carrito_plastico', JSON.stringify(carrito));
-    
-    const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
-    const totalPrecio = carrito.reduce((sum, item) => sum + calcularPrecioTotalItem(item), 0);
-    
-    const elTotalHeader = document.getElementById('cart-total-header');
-    const elCountHeader = document.getElementById('cart-count-header');
-    const elModalTotal = document.getElementById('modal-total');
-
-    if (elTotalHeader) elTotalHeader.innerText = totalPrecio.toFixed(2);
-    if (elCountHeader) elCountHeader.innerText = totalItems;
-    if (elModalTotal) elModalTotal.innerText = totalPrecio.toFixed(2);
-
-    const subtotalSpans = document.querySelectorAll('.cart-item span[style*="color: var(--rojo-acento)"]');
-    if (subtotalSpans[index]) {
-        subtotalSpans[index].innerText = `S/ ${calcularPrecioTotalItem(carrito[index]).toFixed(2)}`;
-    }
-}
-
-function toggleModalCarrito() {
-    const modal = document.getElementById('modal-carrito');
-    if (modal) {
-        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
-    }
-}
-
-function enviarPedidoWhatsApp() {
-    if (carrito.length === 0) {
-        alert("Tu carrito está vacío.");
-        return;
-    }
-
-    const nombres = document.getElementById('input-nombres')?.value.trim() || '';
-    const apellidos = document.getElementById('input-apellidos')?.value.trim() || '';
-    const dni = document.getElementById('input-dni')?.value.trim() || '';
-    const celular = document.getElementById('input-celular')?.value.trim() || '';
-    const provincia = document.getElementById('input-provincia')?.value.trim() || '';
-    const distrito = document.getElementById('input-distrito')?.value.trim() || '';
-
-    if (!nombres || !apellidos || !dni || !celular || !provincia || !distrito) {
-        alert("Por favor, completa todos tus datos personales y de ubicación para el pedido.");
-        return;
-    }
-
-    const totalPrecio = carrito.reduce((sum, item) => sum + calcularPrecioTotalItem(item), 0);
-
-    // 1. CREAR EL OBJETO DEL PEDIDO PARA EL ADMIN
-    let nuevoPedidoAdmin = {
-        id: Date.now(),
-        nombres: nombres,
-        apellidos: apellidos,
-        dni: dni,
-        celular: celular,
-        provincia: provincia,
-        distrito: distrito,
-        items: carrito.map(item => ({ 
-            nombre: item.nombre, 
-            cantidad: item.cantidad, 
-            subtotal: calcularPrecioTotalItem(item) 
-        })),
-        total: totalPrecio,
-        fecha: new Date().toLocaleString(),
-        estado: "pendiente"
-    };
-
-    // 2. GUARDAR EN localStorage PARA QUE EL ADMIN.HTML LO PUEDA LEER SIEMPRE
-    let listaAdmin = JSON.parse(localStorage.getItem('admin_pedidos')) || [];
-    listaAdmin.unshift(nuevoPedidoAdmin);
-    localStorage.setItem('admin_pedidos', JSON.stringify(listaAdmin));
-
-    // 3. ARMAR EL MENSAJE DE WHATSAPP
-    let mensaje = `*¡Nuevo Pedido - La Casa del Plástico!*%0A%0A`;
-    mensaje += `*DATOS DEL CLIENTE:*%0A`;
-    mensaje += `- Nombre: ${nombres} ${apellidos}%0A`;
-    mensaje += `- DNI: ${dni}%0A`;
-    mensaje += `- Celular: ${celular}%0A`;
-    mensaje += `- Provincia: ${provincia}%0A`;
-    mensaje += `- Distrito: ${distrito}%0A%0A`;
-    
-    mensaje += `*DETALLE DEL PEDIDO:*%0A`;
-    carrito.forEach(item => {
-        const subtotalItem = calcularPrecioTotalItem(item);
-        mensaje += `▪ ${item.nombre} | Cant: ${item.cantidad} | S/ ${subtotalItem.toFixed(2)}%0A`;
-    });
-    
-    mensaje += `%0A*TOTAL A PAGAR: S/ ${totalPrecio.toFixed(2)}*`;
-
-    // 4. ABRIR WHATSAPP
-    window.open(`https://wa.me/51994299351?text=${mensaje}`, '_blank');
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
