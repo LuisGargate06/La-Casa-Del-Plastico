@@ -340,11 +340,8 @@
             .product-image-container { height: 300px; }
         }
 </style>
-<<<<<<< HEAD
     <link rel="stylesheet" href="css/carrito.css?v=2">
-=======
-    <link rel="stylesheet" href="css/carrito.css">
->>>>>>> 0c25c485b8641f2c327fd722fb5b176ae25e1eea
+    <link rel="stylesheet" href="css/pie.css">
 </head>
 <body>
 
@@ -459,11 +456,7 @@
         </div>
     </footer>
 
-<<<<<<< HEAD
     <script src="js/carrito.js?v=3"></script>
-=======
-    <script src="js/carrito.js"></script>
->>>>>>> 0c25c485b8641f2c327fd722fb5b176ae25e1eea
     <script>
         let carrito = JSON.parse(sessionStorage.getItem('carrito_plastico')) || [];
         let productosGlobal = [];
@@ -754,7 +747,11 @@ function renderizarComodas() {
             
             const tarjeta = precioEl.closest('.product-detail-card');
             const colorSeleccionado = tarjeta.getAttribute('data-color-seleccionado') || 'Estándar';
-            const opcionSeleccionada = tarjeta.getAttribute('data-opcion-seleccionada') || '';
+            const producto = productosGlobal.find(p => p.id === id);
+            const opciones = producto ? producto.opciones : [];
+            // Si no se tocó ningún botón, la opción es la que tiene el precio mostrado
+            const opcionSeleccionada = tarjeta.getAttribute('data-opcion-seleccionada')
+                || (opciones.find(o => Number(o.precio) === precioUnitario) || {}).label || '';
             
             // Armar el nombre completo para el carrito (ej. "CÓMODA RAYMI (5 Pisos - Borde Piel / Cajón Crema)")
             let detalleExtra = opcionSeleccionada ? `${opcionSeleccionada} - Color: ${colorSeleccionado}` : `Color: ${colorSeleccionado}`;
@@ -762,12 +759,15 @@ function renderizarComodas() {
 
             const existente = carrito.find(item => item.id === id && item.nombre === nombreCompleto);
             if (existente) {
+                Object.assign(existente, { opcionLabel: opcionSeleccionada, opcionesDisponibles: opciones });
                 existente.cantidad += 1;
             } else {
                 carrito.push({ 
                     id, 
                     nombre: nombreCompleto, 
                     precioUnitario, 
+                    opcionLabel: opcionSeleccionada,
+                    opcionesDisponibles: opciones,
                     opcionLabel: opcionSeleccionada, // Guardamos la etiqueta para calcular el combo exacto
                     cantidad: 1 
                 });
@@ -789,5 +789,6 @@ function renderizarComodas() {
             actualizarCarritoUI();
         });
     </script>
+    <script src="js/pie.js"></script>
 </body>
 </html>

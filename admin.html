@@ -236,6 +236,8 @@
             border-radius: 16px;
         }
     </style>
+    <link rel="stylesheet" href="css/admin-calendario.css">
+    <link rel="stylesheet" href="css/admin-productos.css">
 </head>
 <body>
 
@@ -261,12 +263,16 @@
             <button class="tab-btn" onclick="filtrarPedidos('realizado', this)">Realizados</button>
         </div>
 
+        <h2 id="titulo-dia"></h2>
+        <div id="calendario" hidden></div>
+
         <!-- CONTENEDOR DE TARJETAS -->
         <div id="pedidos-grid" class="cards-grid">
             <!-- Las tarjetas se generan dinámicamente aquí -->
         </div>
     </div>
 
+    <script src="js/admin-calendario.js"></script>
     <script>
         // CAMBIA AQUÍ TU CONTRASEÑA SEGURA
         const PASSWORD_SECRETA = "Luchito50"; 
@@ -313,13 +319,10 @@
             filtroActual = filtro;
             const grid = document.getElementById('pedidos-grid');
             
-            let pedidosFiltrados = pedidos;
-            if (filtro !== 'todos') {
-                pedidosFiltrados = pedidos.filter(p => p.estado === filtro);
-            }
+            const pedidosFiltrados = pedidosDe(filtro);
 
             if (pedidosFiltrados.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No hay pedidos en esta sección.</div>`;
+                grid.innerHTML = `<div class="empty-state">No hay pedidos en esta fecha.</div>`;
                 return;
             }
 
@@ -383,5 +386,6 @@
             }
         }
     </script>
+    <script src="js/admin-productos.js"></script>
 </body>
 </html>

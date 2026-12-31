@@ -1,0 +1,17 @@
+#titulo-dia { font-size:1rem; margin:0 0 16px; }
+#titulo-dia::first-letter { text-transform:uppercase; }
+#calendario { max-width:380px; margin-bottom:22px; padding:16px; background:#fff; border:1px solid #e2e8f0; border-radius:18px; box-shadow:0 8px 24px rgba(15,23,42,.06); }
+#calendario[hidden] { display:none; }
+#calendario button { font:inherit; border:0; background:none; cursor:pointer; border-radius:10px; transition:background .2s, transform .2s; }
+#calendario button:hover { background:#eef2ff; transform:translateY(-2px); }
+.cal-cabecera { display:flex; justify-content:space-between; align-items:center; text-transform:capitalize; margin-bottom:10px; }
+.cal-cabecera button { width:34px; height:34px; font-size:1.3rem !important; }
+.cal-dias { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; }
+.cal-dias b { font-size:.7rem; color:#64748b; padding-bottom:4px; }
+.cal-dias button { position:relative; height:42px; }
+#calendario .cal-dias .con { background:#f1f5f9; font-weight:700; }
+#calendario .cal-dias .hoy { box-shadow:inset 0 0 0 2px #dc2626; }
+#calendario .cal-dias .elegido { background:#1e40af; color:#fff; }
+.cal-dias i { position:absolute; top:-3px; right:-2px; min-width:17px; line-height:17px; border-radius:9px; background:#dc2626; color:#fff; font-size:.65rem; font-style:normal; }
+.cal-atajos { display:flex; gap:8px; margin-top:12px; }
+#calendario .cal-atajos button { padding:7px 12px; font-size:.8rem; font-weight:600; border:1px solid #e2e8f0; }

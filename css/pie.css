@@ -1,0 +1,13 @@
+footer.pie { display:block; width:100%; box-sizing:border-box; margin:50px 0 0; padding:56px 5% 24px; background:#0b132b; color:#94a3b8; text-align:left; }
+.pie-columnas { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:36px; max-width:1500px; margin:0 auto; }
+.pie h3 { margin:0 0 14px; color:#fff; font-size:1.2rem; }
+.pie p { margin:0; line-height:1.85; }
+.pie-mapa { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:170px; border-radius:18px; border:1px solid #26345c; text-decoration:none; color:#fff; transition:transform .25s, border-color .25s;
+  background:linear-gradient(115deg,transparent 46%,#22305a 47% 51%,transparent 52%), repeating-linear-gradient(0deg,transparent 0 34px,#1a2547 34px 37px), repeating-linear-gradient(90deg,transparent 0 48px,#1a2547 48px 51px), #111b38; }
+.pie-mapa:hover, .pie-mapa:focus-visible { transform:translateY(-4px); border-color:#7dd3fc; }
+.pie-pin { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#dc2626; font-size:1.3rem; box-shadow:0 0 0 7px rgba(220,38,38,.25); }
+.pie-mapa:hover .pie-pin { animation:pie-salto .6s ease; }
+.pie-mapa small { color:#7dd3fc; font-weight:600; }
+.pie-derechos { max-width:1500px; margin:40px auto 0; padding-top:24px; border-top:1px solid #1e293b; text-align:center; color:#64748b; font-size:.95rem; }
+@keyframes pie-salto { 40% { transform:translateY(-9px); } }
+@media (prefers-reduced-motion:reduce) { .pie-mapa:hover .pie-pin { animation:none; } }
